@@ -1,0 +1,8 @@
+gradio
+groq
+requests
+python-dotenv
+matplotlib
+fastapi
+uvicorn[standard]
+python-multipart

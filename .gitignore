@@ -1,0 +1,19 @@
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Secrets
+.env
+*.env
+
+# Editor temp files
+tempCodeRunnerFile.py
+
+# Test cache
+tests/__pycache__/
