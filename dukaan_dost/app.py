@@ -335,69 +335,61 @@ label.selected input[type="checkbox"] {
     accent-color: #ffffff !important;
 }
 
-/* ── 10. EXAMPLES TABLE ─────────────────────────────────────────── */
-/* The examples component uses a table — nuke ALL dark rows */
-.examples, .examples table, .examples tbody,
-.gr-samples-table, .gr-samples-table table {
+/* ── TABLES (Global) ───────────────────────────────────────────── */
+/* Force ALL Gradio tables (Dataframe + Examples) to be WHITE bg and BLACK text */
+.gradio-container table,
+.gradio-container table *,
+.gradio-container .dataframe table,
+.gradio-container .dataframe table *,
+.gradio-container .examples table,
+.gradio-container .examples table *,
+.gradio-container .gr-samples-table table,
+.gradio-container .gr-samples-table table * {
+    color: #000000 !important;
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #1a1c1e !important;
 }
-.examples table, table {
-    background: #ffffff !important;
-    color: #1a1c1e !important;
-    border-collapse: collapse !important;
-}
-/* Table header — dark green bg, black text */
-thead, thead tr, thead th, thead td,
-.examples thead, .examples thead tr, .examples thead th, .examples thead td,
-.gr-samples-table thead, .gr-samples-table thead tr, .gr-samples-table thead th, .gr-samples-table thead td,
-.gradio-container .examples thead th, .gradio-container .examples thead td,
-.gradio-container .gr-samples-table thead th, .gradio-container .gr-samples-table thead td,
-.gradio-container thead th, .gradio-container thead td {
+
+/* Headers */
+.gradio-container table thead th,
+.gradio-container table thead td,
+.gradio-container .examples thead th,
+.gradio-container .examples thead td {
     background: #006a3a !important;
     background-color: #006a3a !important;
-    color: #1a1c1e !important;
+    color: #000000 !important;
 }
-.examples thead th *, .examples thead td *,
-.gr-samples-table thead th *, .gr-samples-table thead td *,
-.gradio-container .examples thead th *, .gradio-container .examples thead td *,
-.gradio-container .gr-samples-table thead th *, .gradio-container .gr-samples-table thead td * {
-    color: #1a1c1e !important;
-}
-th, td {
-    font-weight: 700 !important;
-    padding: 10px 14px !important;
-    border: none !important;
-}
-    padding: 10px 14px !important;
-    border: none !important;
-}
-/* ALL table rows — white bg, dark text — no exceptions */
-tr, tbody tr, tr:nth-child(even), tr:nth-child(odd),
-.examples tr, .examples tbody tr,
-.examples tr:nth-child(even), .examples tr:nth-child(odd) {
+
+/* Body cells */
+.gradio-container table tbody td,
+.gradio-container table tbody tr,
+.gradio-container table tbody tr:nth-child(even),
+.gradio-container table tbody tr:nth-child(odd),
+.gradio-container .examples tbody td,
+.gradio-container .examples tbody tr,
+.gradio-container .dataframe tbody td,
+.gradio-container .dataframe tbody tr {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #1a1c1e !important;
+    color: #000000 !important;
 }
-tr:hover, tbody tr:hover,
-.examples tr:hover, .examples tbody tr:hover {
+
+/* Hover */
+.gradio-container table tbody tr:hover,
+.gradio-container .examples tbody tr:hover,
+.gradio-container .dataframe tbody tr:hover {
     background: #f3f3f6 !important;
     background-color: #f3f3f6 !important;
+    color: #000000 !important;
 }
-td, .examples td {
-    color: #1a1c1e !important;
-    background: transparent !important;
-    border-bottom: 1px solid #f0f0f0 !important;
-    padding: 9px 14px !important;
-}
-/* Kill any svelte-generated dark alternating row classes */
-.gradio-container tr[class], .gradio-container td[class],
+
+/* Make sure alternating-row dark styles don't win */
+.gradio-container tr[class],
+.gradio-container td[class],
 .gradio-container tbody tr[class] {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #1a1c1e !important;
+    color: #000000 !important;
 }
 
 /* ── 11. OUTPUT TEXTBOXES (the black box in top-right) ──────────── */
@@ -423,22 +415,47 @@ textarea[readonly], textarea[disabled],
 .gradio-container .block > div > div,
 .gradio-container [data-testid="textbox"],
 .gradio-container [data-testid="textbox"] > div,
-.gradio-container [data-testid="textbox"] textarea {
+.gradio-container [data-testid="textbox"] textarea,
+.gradio-container [data-testid="textbox"] .scroll-hide,
+.gradio-container [data-testid="textbox"] .output-wrap {
     background: #f3f3f6 !important;
     background-color: #f3f3f6 !important;
     color: #1a1c1e !important;
 }
 
-/* ── NUCLEAR: Kill ALL dark backgrounds site-wide ───────────────── */
-/* Catches any svelte-hashed class that sets a dark background */
+/* Fix contradiction: ensure any black-ish wrapper behind textbox text uses light text */
+.gradio-container [data-testid="textbox"] [style*="background:#000"],
+.gradio-container [data-testid="textbox"] [style*="background: #000"],
+.gradio-container [data-testid="textbox"] [style*="background:#111"],
+.gradio-container [data-testid="textbox"] [style*="background:#222"],
+.gradio-container [data-testid="textbox"] [style*="background:#2b"],
+.gradio-container [data-testid="textbox"] [style*="background: rgb(0"] {
+    color: #1a1c1e !important;
+}
+
+
+/* ── NUCLEAR: Fix dark-vs-light text contrast where needed ─────── */
+/* If something is forced DARK, ensure text becomes LIGHT.
+   If something is forced LIGHT, ensure text becomes DARK.
+   (This prevents cases where we made a dark bg but left dark text.) */
 [style*="background: rgb(0"] { background: #f3f3f6 !important; color: #1a1c1e !important; }
 [style*="background-color: rgb(0"] { background-color: #f3f3f6 !important; color: #1a1c1e !important; }
+
+/* Dark backgrounds -> light text */
 [style*="background:#000"], [style*="background: #000"],
 [style*="background:#1a"], [style*="background:#0f"],
 [style*="background:#111"], [style*="background:#222"],
 [style*="background:#333"], [style*="background:#2b"] {
-    background: #f3f3f6 !important;
-    background-color: #f3f3f6 !important;
+    background: #1f2326 !important;
+    background-color: #1f2326 !important;
+    color: #f9f9fc !important;
+}
+
+/* Light backgrounds -> dark text */
+[style*="background:#fff"], [style*="background: #fff"],
+[style*="background:#ffffff"], [style*="background: #ffffff"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
     color: #1a1c1e !important;
 }
 
@@ -512,7 +529,6 @@ textarea[readonly], textarea[disabled],
     margin: 0 0 20px;
 }
 .metric {
-    border: 1px solid #bdcabd;
     border-radius: 10px;
     padding: 12px 16px;
     background: #ffffff !important;
@@ -538,6 +554,35 @@ footer { display: none !important; }
 @media (max-width: 760px) {
     .metric-strip { grid-template-columns: 1fr 1fr; }
     #hero h1 { font-size: 24px; }
+}
+/* ── EXAMPLES FIX ─────────────────────────────────────────────── */
+.gradio-container .examples,
+.gradio-container .examples *,
+.gradio-container .examples table,
+.gradio-container .examples table *,
+.gradio-container .examples tbody,
+.gradio-container .examples tbody *,
+.gradio-container .examples tr,
+.gradio-container .examples td,
+.gradio-container .examples th,
+.example-wrap,
+.example-wrap * {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.gradio-container .examples thead th,
+.gradio-container .examples thead td {
+    background: #006a3a !important;
+    background-color: #006a3a !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.gradio-container .examples tbody tr:hover {
+    background: #f3f3f6 !important;
+    background-color: #f3f3f6 !important;
 }
 """
 
@@ -643,6 +688,11 @@ with gr.Blocks(title="Dukaan Dost") as demo:
                     value="Roman Urdu",
                 )
                 generate_supplier_button = gr.Button("Message Banao", variant="primary")
+                SUPPLIER_EXAMPLES = [
+                    ["I need 100 kg rice from Lahore suppliers", "English"],
+                    ["Find wholesale sugar suppliers", "English"],
+                    ["مجھے چاول کے سپلائرز چاہیے", "Urdu"]
+                ]
                 gr.Examples(
                     examples=SUPPLIER_EXAMPLES,
                     inputs=[supplier_request, supplier_language],
@@ -874,7 +924,7 @@ with gr.Blocks(title="Dukaan Dost") as demo:
     fd.append('audio', audioBlob, 'recording.' + ext);
     fd.append('language', lang);
     try {
-      var res = await fetch('/api/voice', { method: 'POST', body: fd });
+fetch('/api/voice', { method: 'POST', body: fd }).catch((e)=>{ console.error(e); throw e; });
       var data = await res.json();
       elTrans.textContent = data.transcript || '—';
       elResp.textContent  = data.response  || '—';
